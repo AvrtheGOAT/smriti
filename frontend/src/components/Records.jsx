@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { api } from "../api.js";
 import Icon from "./Icon.jsx";
+import LottieIcon from "./LottieIcon.jsx";
+import { CHECK } from "../lottie/animations.js";
 
 const KIND = { checkup: "Full-body checkup", lab: "Lab test", prescription: "Prescription", other: "Other" };
 const fmtSize = (b) => (b > 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
@@ -158,7 +160,7 @@ export default function Records({ elder, canEdit }) {
             <textarea id="rec-notes" className="input textarea" rows={2} maxLength={300} placeholder="Doctor asked to recheck HbA1c in 3 months" value={form.notes} onChange={set("notes")} />
           </div>
           {errs.form && <p className="form-error" role="alert"><Icon name="error" className="sm" />{errs.form}</p>}
-          {msg && <p className="form-ok" role="status"><Icon name="check_circle" className="sm" />{msg}</p>}
+          {msg && <p className="form-ok" role="status"><LottieIcon data={CHECK} size={22} fallback="check_circle" fallbackClass="sm" />{msg}</p>}
           <button className="btn btn-primary btn-wide" disabled={busy} aria-busy={busy} style={{ marginTop: 8 }}>
             {busy ? <span className="spinner" aria-hidden="true" /> : <Icon name="upload_file" className="sm" />}{busy ? "Uploading…" : "Upload report"}
           </button>

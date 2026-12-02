@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { api } from "../api.js";
 import Icon from "./Icon.jsx";
+import LottieIcon from "./LottieIcon.jsx";
+import { CHECK } from "../lottie/animations.js";
 
 export const fmtTime = (ts) =>
   new Date(ts * 1000).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
@@ -52,7 +54,7 @@ export default function AlertList({ alerts, canAct, onChange, title = "Alerts" }
         )}
       </div>
       {error && <p className="banner-error" role="alert"><Icon name="error" className="sm" />{error}</p>}
-      {shown.length === 0 && <p className="muted">No open alerts. Nothing needs you right now.</p>}
+      {shown.length === 0 && <p className="muted row"><LottieIcon data={CHECK} size={28} fallback="check_circle" fallbackClass="text-ok" />No open alerts. Nothing needs you right now.</p>}
       <ul className="alert-list">
         {shown.map((a) => {
           const k = KIND[a.kind] || { label: a.kind, icon: "notifications", tone: "info" };

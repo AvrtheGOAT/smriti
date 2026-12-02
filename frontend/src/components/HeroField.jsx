@@ -42,13 +42,21 @@ function readColors() {
   return { accent: c("accent"), warn: c("warn"), ink: c("ink"), ink3: c("ink-3") };
 }
 
-export default function HeroField({ onPhase }) {
+export default function HeroField({ onPhase, progressRef = null, paused = false }) {
   const canvasRef = useRef(null);
   const colors = useRef(null);
   const redraw = useRef(null);
   const phaseCb = useRef(onPhase);
+  const pausedRef = useRef(paused);
+  const resumeRef = useRef(null);
   const { theme } = useTheme();
   phaseCb.current = onPhase;
+
+  // Pause control: stop the loop (one still frame stays on screen), start it again on resume.
+  useEffect(() => {
+    pausedRef.current = paused;
+    if (!paused) resumeRef.current?.();
+  }, [paused]);
 
   // New theme: read the token colours again (a still frame needs a redraw; the loop picks them up itself).
   useEffect(() => {
@@ -87,7 +95,7 @@ export default function HeroField({ onPhase }) {
     function label(lines, x, y, align) {
       ctx.textAlign = align;
       lines.forEach(([text, strong], i) => {
-        ctx.font = `${strong ? 600 : 500} 13px "Hanken Grotesk", system-ui, sans-serif`;
+        ctx.font = `${strong ? 700 : 500} 13px "Satoshi", system-ui, sans-serif`;
         ctx.fillStyle = `rgb(${strong ? colors.current.ink : colors.current.ink3})`;
         ctx.fillText(text, x, y + i * 16);
       });
@@ -95,8 +103,10 @@ export default function HeroField({ onPhase }) {
 
     function draw(e) {
       const C = colors.current;
-      const t = still ? T_HOLD - 0.01 : e % LOOP;
-      const form = still ? 1 : clamp(e / T_FORM);
+      // time-driven loop, or scrubbed by scroll when a progressRef is given (0..1)
+      const scrolled = progressRef != null;
+      const t = still ? T_HOLD - 0.01 : scrolled ? clamp(progressRef.current) * (T_HOLD - 0.01) : e % LOOP;
+      const form = still ? 1 : scrolled ? clamp(t / T_FORM) : clamp(e / T_FORM);
       const L = W * 0.04, R = W * 0.96, span = R - L, cy = H * 0.6, bh = Math.max(24, H * 0.09);
       const step = span / WEEKS.length;
       const wx = (i) => L + (i + 0.5) * step;
@@ -133,14 +143,17 @@ export default function HeroField({ onPhase }) {
       if (t < T0 || fade <= 0) return;
       ctx.globalAlpha = fade;
 
-      // first month
+      // a four-week window that follows the line: her first month at the start, then it slides right
+      // with the newest week (so as you scroll, the lighter block travels with the story)
       const mAlpha = clamp((t - T0) / 0.6);
-      ctx.fillStyle = `rgba(${C.accent},${0.07 * mAlpha})`;
+      const winStart = clamp(prog - 3.5, 0, WEEKS.length - 4);
+      const winX = L + winStart * step;
+      ctx.fillStyle = `rgba(${C.accent},${0.08 * mAlpha})`;
       ctx.beginPath();
-      ctx.roundRect(L, cy - bh * 1.9, step * 4, bh * 3.8, 8);
+      ctx.roundRect(winX, cy - bh * 1.9, step * 4, bh * 3.8, 8);
       ctx.fill();
       ctx.globalAlpha = fade * mAlpha;
-      label([["Her first month", false]], L + 8, cy - bh * 1.9 - 8, "left");
+      label([[winStart < 0.5 ? "Her first month" : "The last four weeks", false]], winX + 8, cy - bh * 1.9 - 8, "left");
       ctx.globalAlpha = fade;
 
       // line, one segment at a time; changed weeks in amber
@@ -207,7 +220,7 @@ export default function HeroField({ onPhase }) {
     }
 
     function tick(now) {
-      if (!onScreen || document.hidden) {
+      if (!onScreen || document.hidden || pausedRef.current) {
         raf = 0;
         pausedAt = now;
         return;
@@ -216,7 +229,7 @@ export default function HeroField({ onPhase }) {
       raf = requestAnimationFrame(tick);
     }
     function resume() {
-      if (still || raf || !onScreen || document.hidden) return;
+      if (still || raf || !onScreen || document.hidden || pausedRef.current) return;
       const now = performance.now();
       if (pausedAt) start += now - pausedAt;
       pausedAt = 0;
@@ -224,7 +237,8 @@ export default function HeroField({ onPhase }) {
     }
 
     layout();
-    redraw.current = () => still && draw(0);
+    redraw.current = () => (still || pausedRef.current) && draw((performance.now() - start) / 1000);
+    resumeRef.current = resume;
     if (still) draw(0);
     else raf = requestAnimationFrame(tick);
 

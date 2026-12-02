@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { api } from "../api.js";
 import Icon from "./Icon.jsx";
+import LottieIcon from "./LottieIcon.jsx";
+import { CHECK } from "../lottie/animations.js";
 
 const KIND = { medicine: "Medicine", meal: "Meal", checkin: "Check-in" };
 
@@ -83,7 +85,7 @@ export default function ReminderEditor({ elderId, canEdit }) {
           </tbody>
         </table>
       </div>
-      {message && <p className="form-ok" role="status" style={{ marginTop: 12 }}><Icon name="check_circle" className="sm" />{message}</p>}
+      {message && <p className="form-ok" role="status" style={{ marginTop: 12 }}><LottieIcon data={CHECK} size={22} fallback="check_circle" fallbackClass="sm" />{message}</p>}
       {error && <p className="banner-error" role="alert" style={{ marginTop: 12 }}><Icon name="error" className="sm" />{error}</p>}
     </section>
   );

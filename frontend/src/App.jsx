@@ -5,6 +5,7 @@ import Home from "./pages/Home.jsx";
 import Join from "./pages/Join.jsx";
 import Landing from "./pages/Landing.jsx";
 import Login from "./pages/Login.jsx";
+import Privacy from "./pages/Privacy.jsx";
 
 const Loading = () => <p className="muted" style={{ textAlign: "center", marginTop: "4rem" }}>Loading…</p>;
 
@@ -28,6 +29,7 @@ export default function App() {
       <Route path="/" element={<Root />} />
       <Route path="/login" element={<Login />} />
       <Route path="/join" element={<Join />} />
+      <Route path="/privacy" element={<Privacy />} />
       <Route path="/elders/:id/:tab?" element={<Private><Elder /></Private>} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
