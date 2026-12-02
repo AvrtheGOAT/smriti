@@ -9,6 +9,7 @@ import time
 
 from fastapi import APIRouter, Depends, HTTPException
 from pymongo import UpdateOne
+from pymongo.errors import DuplicateKeyError
 
 from app.db import get_db
 from app.schemas import (AlertIn, DeviceRegisterIn, HeartbeatIn, ReminderLogUploadIn, ResultsUploadIn,
@@ -22,17 +23,26 @@ router = APIRouter(prefix="/device", tags=["device"])
 
 @router.post("/register")
 async def register(body: DeviceRegisterIn, user=Depends(require_roles("family", "caregiver"))):
-    """A family member or caregiver pairs a band or home unit. The key is shown once."""
+    """A family member or caregiver pairs a band or home unit. The key is shown once.
+
+    Pairing again to the same elder rotates the key (the old one stops working). A device already
+    paired to a different elder is refused with 409. The match on (device_id, elder_id) plus the unique
+    index on device_id makes this one atomic step: a device owned by someone else turns the upsert into
+    a duplicate insert, which the index rejects, so two simultaneous pairings can't both win.
+    """
     await elder_for_user(body.elder_id, user)
     db = get_db()
     key = new_device_key()
-    await db.devices.update_one(
-        {"device_id": body.device_id},
-        {"$set": {"device_id": body.device_id, "kind": body.kind, "elder_id": body.elder_id,
-                  "key_hash": hash_device_key(key), "registered_by": user["_id"],
-                  "registered_at": int(time.time())}},
-        upsert=True,
-    )
+    try:
+        await db.devices.update_one(
+            {"device_id": body.device_id, "elder_id": body.elder_id},
+            {"$set": {"device_id": body.device_id, "kind": body.kind, "elder_id": body.elder_id,
+                      "key_hash": hash_device_key(key), "registered_by": user["_id"],
+                      "registered_at": int(time.time())}},
+            upsert=True,
+        )
+    except DuplicateKeyError:
+        raise HTTPException(409, "Device already paired to someone else")
     return {"device_id": body.device_id, "device_key": key, "note": "Store this key on the device; it is not shown again."}
 
 
