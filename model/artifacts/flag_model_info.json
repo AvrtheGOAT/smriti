@@ -1,0 +1,75 @@
+{
+  "trained_at": "2026-12-02T00:39:59+00:00",
+  "data_file": "weekly.csv",
+  "data_note": "simulated data",
+  "train_elders": 140,
+  "test_elders": 60,
+  "threshold": 0.5,
+  "features": [
+    "routine_miss_rate",
+    "routine_late_rate",
+    "routine_repeat_rate",
+    "voice_delay_s",
+    "voice_hesitation_s",
+    "gait_speed",
+    "gait_cv",
+    "night_active_min",
+    "night_bed_exits"
+  ],
+  "test_model": {
+    "declining_elders": 23,
+    "caught": 22,
+    "catch_rate": 0.957,
+    "median_weeks_to_flag": 3.0,
+    "flagged_before_onset": 0,
+    "non_declining_elders": 37,
+    "false_alarm_elders": 0,
+    "false_alarm_rate": 0.0,
+    "by_profile": {
+      "healthy": {
+        "elders": 21,
+        "flagged": 0
+      },
+      "decline": {
+        "elders": 23,
+        "flagged": 22
+      },
+      "bad_week": {
+        "elders": 6,
+        "flagged": 0
+      },
+      "noisy": {
+        "elders": 10,
+        "flagged": 0
+      }
+    }
+  },
+  "test_rule_fallback": {
+    "declining_elders": 23,
+    "caught": 23,
+    "catch_rate": 1.0,
+    "median_weeks_to_flag": 4.0,
+    "flagged_before_onset": 0,
+    "non_declining_elders": 37,
+    "false_alarm_elders": 4,
+    "false_alarm_rate": 0.108,
+    "by_profile": {
+      "healthy": {
+        "elders": 21,
+        "flagged": 3
+      },
+      "decline": {
+        "elders": 23,
+        "flagged": 23
+      },
+      "bad_week": {
+        "elders": 6,
+        "flagged": 0
+      },
+      "noisy": {
+        "elders": 10,
+        "flagged": 1
+      }
+    }
+  }
+}
