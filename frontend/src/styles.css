@@ -1,35 +1,37 @@
 /* Smriti dashboard. Look ported from the earlier prototype's "Night garden" design (C:\SAGE\frontend\css\smriti.css):
- * night-green / mint-paper canvas, one mint accent, coral as a small second accent, Plus Jakarta Sans + Hanken Grotesk,
+ * night-green / mint-paper canvas, one mint accent, coral as a small second accent, Cabinet Grotesk + Satoshi (Fontshare),
  * Material Symbols. Changed for Smriti: a slightly larger base size (17px) for older family readers, and a
  * calm "change" tone (amber) so red stays reserved for falls and SOS. */
 
 /* ============ Tokens. Colours are RGB triplets so alpha works: rgb(var(--accent) / .2) ============ */
+/* Palette: "Charcoal and lamp-light" (Hue design model: ~/.claude/skills/smriti-design/design-model.yaml).
+   Warm white paper, charcoal ink, one periwinkle-blue accent. Green steady, amber change, red only for falls and SOS. */
 :root, :root[data-theme="light"] {
   color-scheme: light;
-  --canvas: 244 250 247; --surface: 253 255 254; --inset: 238 247 243; --raise: 230 243 238;
-  --line: 218 234 227; --line-strong: 186 210 201;
-  --ink: 8 28 23; --ink-2: 52 79 71; --ink-3: 78 104 96;
-  --accent: 4 122 86; --on-accent: 250 255 252; --on-solid: 250 255 252;
-  --accent-2: 194 65 32; --glow: 16 185 129;
-  --cta: 16 185 129; --on-cta: 3 33 22;
-  --ok: 20 120 57; --warn: 150 90 6; --danger: 200 30 60; --info: 3 105 161;
-  --danger-solid: 200 30 60; --danger-solid-hover: 170 24 50;
-  --ok-soft: rgb(220 247 231); --warn-soft: rgb(254 243 199); --danger-soft: rgb(255 228 232);
-  --info-soft: rgb(224 242 254); --accent-soft: rgb(209 245 230);
-  --scrim: 4 12 10;
-  --shadow-card: 0 1px 2px rgb(8 40 30 / .05), 0 8px 24px -12px rgb(8 40 30 / .14);
-  --shadow-overlay: 0 24px 48px -16px rgb(8 40 30 / .28);
+  --canvas: 244 243 240; --surface: 255 255 255; --inset: 239 238 234; --raise: 232 230 225;
+  --line: 226 224 219; --line-strong: 203 200 193;
+  --ink: 28 28 26; --ink-2: 74 73 69; --ink-3: 107 106 101;
+  --accent: 58 91 176; --on-accent: 255 255 255; --on-solid: 255 255 255;
+  --accent-2: 194 65 32; --glow: 58 91 176;
+  --cta: 58 91 176; --on-cta: 255 255 255;
+  --ok: 47 122 79; --warn: 154 100 8; --danger: 200 38 60; --info: 84 96 112;
+  --danger-solid: 200 38 60; --danger-solid-hover: 168 28 48;
+  --ok-soft: rgb(226 240 230); --warn-soft: rgb(247 235 211); --danger-soft: rgb(249 225 227);
+  --info-soft: rgb(232 235 239); --accent-soft: rgb(226 233 248);
+  --scrim: 12 12 11;
+  --shadow-card: 0 1px 2px rgb(28 28 26 / .05), 0 8px 24px -14px rgb(28 28 26 / .14);
+  --shadow-overlay: 0 24px 48px -16px rgb(28 28 26 / .26);
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --canvas: 7 15 13; --surface: 13 24 21; --inset: 10 20 17; --raise: 22 36 32;
-  --line: 30 48 43; --line-strong: 48 72 65;
-  --ink: 236 246 242; --ink-2: 168 190 183; --ink-3: 126 150 142;
-  --accent: 52 230 160; --on-accent: 3 33 22; --on-solid: 250 255 252;
-  --accent-2: 255 138 101; --glow: 16 185 129;
-  --cta: 52 230 160; --on-cta: 3 33 22;
-  --ok: 74 222 128; --warn: 251 191 36; --danger: 255 125 140; --info: 94 200 250;
-  --danger-solid: 220 38 74; --danger-solid-hover: 190 24 60;
+  --canvas: 22 22 22; --surface: 31 31 30; --inset: 26 26 25; --raise: 42 42 40;
+  --line: 51 51 47; --line-strong: 74 73 68;
+  --ink: 242 241 236; --ink-2: 196 194 187; --ink-3: 154 152 145;
+  --accent: 110 146 224; --on-accent: 12 20 42; --on-solid: 255 255 255;
+  --accent-2: 255 138 101; --glow: 110 146 224;
+  --cta: 110 146 224; --on-cta: 12 20 42;
+  --ok: 109 196 140; --warn: 230 178 76; --danger: 255 120 130; --info: 160 172 188;
+  --danger-solid: 214 40 64; --danger-solid-hover: 186 30 52;
   --ok-soft: rgb(var(--ok) / .13); --warn-soft: rgb(var(--warn) / .13); --danger-soft: rgb(var(--danger) / .14);
   --info-soft: rgb(var(--info) / .13); --accent-soft: rgb(var(--accent) / .13);
   --scrim: 0 0 0;
@@ -37,8 +39,8 @@
   --shadow-overlay: 0 24px 48px -16px rgb(var(--scrim) / .7);
 }
 :root {
-  --font-display: "Plus Jakarta Sans", "Hanken Grotesk", system-ui, sans-serif;
-  --font-body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Cabinet Grotesk", "Satoshi", system-ui, sans-serif;
+  --font-body: "Satoshi", system-ui, -apple-system, "Segoe UI", sans-serif;
   --radius-control: 10px; --radius-component: 16px; --radius-container: 24px; --radius-pill: 999px;
   --ease: cubic-bezier(0.2, 0, 0, 1); --dur-micro: 160ms; --dur-short: 240ms;
   --rail-w: 76px;
@@ -55,7 +57,7 @@ body {
 ::selection { background: rgb(var(--accent) / .22); }
 :focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; }
 a { color: rgb(var(--accent)); text-underline-offset: 0.18em; }
-h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 700; letter-spacing: -0.025em; text-wrap: balance; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 800; letter-spacing: -0.015em; text-wrap: balance; }
 h1 { font-size: 1.75rem; line-height: 1.15; }
 h2 { font-size: 1.25rem; line-height: 1.25; }
 h3 { font-size: 1.0625rem; line-height: 1.3; }
@@ -387,53 +389,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 
-/* ============ Glass (dashboard only) ============
- * Frosted, see-through surfaces over a soft mint light. Mint-only glows, as in the prototype; text sits on
- * at least 62% opaque glass so contrast holds. Browsers without backdrop-filter get the solid surfaces above. */
-:root, :root[data-theme="light"] {
-  --glass: rgb(253 255 254 / .5); --glass-strong: rgb(253 255 254 / .66); --glass-soft: rgb(238 247 243 / .5);
-  --glass-line: rgb(186 210 201 / .55); --glass-edge: rgb(255 255 255 / .85); --glass-field: rgb(238 247 243 / .7);
-  --glow-a: .42; --glow-b: .26;
-  --sheen: linear-gradient(135deg, rgb(255 255 255 / .6), rgb(255 255 255 / .12) 55%, rgb(255 255 255 / .3));
-}
-:root[data-theme="dark"] {
-  --glass: rgb(16 30 26 / .55); --glass-strong: rgb(13 24 21 / .7); --glass-soft: rgb(22 36 32 / .45);
-  --glass-line: rgb(255 255 255 / .08); --glass-edge: rgb(255 255 255 / .07); --glass-field: rgb(10 20 17 / .6);
-  --glow-a: .4; --glow-b: .2;
-  --sheen: linear-gradient(135deg, rgb(255 255 255 / .07), rgb(255 255 255 / .01) 55%, rgb(255 255 255 / .04));
-}
-@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  /* more light behind the glass, so the frost has something to show */
-  .app-glow::before {
-    background:
-      radial-gradient(40% 45% at 88% 6%, rgb(var(--glow) / var(--glow-a)), transparent 70%),
-      radial-gradient(32% 40% at 12% 38%, rgb(var(--glow) / var(--glow-b)), transparent 70%),
-      radial-gradient(38% 42% at 62% 72%, rgb(var(--glow) / var(--glow-b)), transparent 72%),
-      radial-gradient(30% 35% at 96% 100%, rgb(var(--glow) / calc(var(--glow-b) * .8)), transparent 70%);
-  }
-  .app .card, .app .well, .app .urgent-banner {
-    -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%);
-  }
-  .app .card {
-    background: var(--sheen), var(--glass); border-color: var(--glass-line);
-    box-shadow: inset 0 1px 0 var(--glass-edge), var(--shadow-card);
-  }
-  .app .well { background: var(--glass-soft); border-color: var(--glass-line); box-shadow: inset 0 1px 0 var(--glass-edge); }
-  .app .card .well { -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .sidebar {
-    background: var(--glass-strong); border-right-color: var(--glass-line);
-    -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%);
-  }
-  .topbar { background: rgb(var(--canvas) / .42); border-bottom-color: var(--glass-line); }
-  .app .input { background-color: var(--glass-field); }
-  .app .signal-tile:hover, .app .person:hover { background: rgb(var(--surface) / .5); }
-  .app .signal-tile { border-color: var(--glass-line); }
-  .app .tile-head, .app .card-head, .app .kv > div, .app .table th, .app .table td,
-  .app .alert-item, .app .flag-list li, .app .members li, .app .person-foot { border-color: var(--glass-line); }
-  .app .chip { background: rgb(var(--raise) / .6); }
-  .chart-tip { background: var(--glass-strong); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
-  @media (max-width: 767px) { .sidebar { background: rgb(var(--surface) / .86); } }
-}
 /* ============ Routine, vitals, records, devices, profile panels (ported from the prototype) ============ */
 .span-12 { grid-column: 1 / -1; }
 .stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
@@ -521,9 +476,17 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .panel-body { flex: 1; overflow-y: auto; padding: 20px 24px; }
 .panel-foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; padding: 16px 24px; border-top: 1px solid rgb(var(--line)); }
 
-@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .app .stat-tile { background: var(--glass-soft); border-color: var(--glass-line); }
-  .app .device-list li, .app .record-list li { border-color: var(--glass-line); }
-  .panel { background: var(--sheen), var(--glass-strong); -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%); }
-  .panel-scrim { background: rgb(var(--scrim) / .3); }
+.lottie { display: inline-flex; flex: none; align-items: center; justify-content: center; }
+.lottie canvas { display: block; }
+
+/* Logo: the band with her weekly line running through it (components/Logo.jsx) */
+.logo { display: inline-flex; align-items: center; gap: 8px; color: rgb(var(--ink)); }
+.logo-mark { flex: none; display: block; }
+.logo-word { font-family: var(--font-display); font-weight: 800; font-size: 1.375rem; line-height: 1; letter-spacing: -0.035em; }
+.brand-mark { background: transparent; color: rgb(var(--ink)); }
+/* Theme switch: the new theme shows through an ink blot that grows from the toggle (theme.jsx). */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.ink-reveal::view-transition-new(root) {
+  -webkit-mask-image: url("/ink-mask.svg"); mask-image: url("/ink-mask.svg");
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
 }

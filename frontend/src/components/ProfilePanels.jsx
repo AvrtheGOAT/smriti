@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { api } from "../api.js";
 import { useAuth } from "../auth.jsx";
 import Icon from "./Icon.jsx";
+import LottieIcon from "./LottieIcon.jsx";
+import { CHECK } from "../lottie/animations.js";
 import Panel from "./Panel.jsx";
 
 const LANG = { en: "English", hi: "Hindi" };
@@ -135,7 +137,7 @@ export function MyProfilePanel({ open, onClose }) {
         <div><dt>Role</dt><dd style={{ textTransform: "capitalize" }}>{user.role}</dd></div>
       </dl>
       {error && <p className="form-error" role="alert" style={{ marginTop: 16 }}><Icon name="error" className="sm" />{error}</p>}
-      {msg && <p className="form-ok" role="status" style={{ marginTop: 16 }}><Icon name="check_circle" className="sm" />{msg}</p>}
+      {msg && <p className="form-ok" role="status" style={{ marginTop: 16 }}><LottieIcon data={CHECK} size={22} fallback="check_circle" fallbackClass="sm" />{msg}</p>}
     </Panel>
   );
 }

@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { useAuth } from "../auth.jsx";
 import { useTheme } from "../theme.jsx";
 import Icon from "./Icon.jsx";
+import { LogoMark } from "./Logo.jsx";
 import { MyProfilePanel } from "./ProfilePanels.jsx";
 
 export const ROLE_LABEL = { family: "Family", caregiver: "Caregiver", doctor: "Doctor" };
@@ -49,7 +50,7 @@ export default function Shell({ nav = [], header, actions, children }) {
       <aside className={`sidebar ${open ? "open" : ""}`} aria-label="Sidebar">
         <div>
           <Link to="/" className="brand">
-            <span className="brand-mark"><Icon name="favorite" filled /></span>
+            <span className="brand-mark"><LogoMark size={30} /></span>
             <span className="nav-label">
               <span className="brand-name">Smriti</span>
               <span className="brand-sub">Early-warning for families</span>

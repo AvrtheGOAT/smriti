@@ -70,7 +70,7 @@ Wearable (one of three) --low-power radio--> HOME UNIT (STM32) --results + logs-
 6. **Wk 7–9 — Prove it:** benchmark sensors vs a clinical pulse oximeter, false-alarm tests, short volunteer trial, demo rehearsal.
 
 Owners: ML (stages 2–3), signals (stage 4), platform (stage 5).
-Timeline risk: the 9 weeks likely overlap end-semester exams — check the academic calendar and pad stages 3 and 6.
+Timeline: AVR's end-semester exams finished by 2 Dec 2026, so the remaining ~8 weeks to finals are free of exams. Stages 3 and 6 are still the riskiest; start stage 3 first.
 
 ## Software built so far (Dec 2026; see README.md and docs/architecture.md)
 - Stages 1–2 are done in software, on **simulated data only**: event format (`model/events.py`), loop-based features ready for the C port, baseline, scoring, 2-week rule, gradient boosting with a rule-based fallback, simulator (healthy / decline / bad week / noisy), FastAPI backend, React (Vite) dashboard, seed + `start.ps1`.

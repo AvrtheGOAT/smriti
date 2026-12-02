@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import Icon from "./Icon.jsx";
+import Logo from "./Logo.jsx";
 import { ThemeToggle } from "./Shell.jsx";
 
 /** The prototype's sign-in stage: mint glow, faint grid, one card in the middle. */
@@ -7,7 +8,7 @@ export default function AuthStage({ children }) {
   return (
     <div className="stage">
       <header className="stage-head">
-        <Link to="/" className="wordmark"><Icon name="favorite" filled />Smriti</Link>
+        <Link to="/" className="wordmark" aria-label="Smriti, home"><Logo size={28} /></Link>
         <ThemeToggle />
       </header>
       <main className="auth-main" id="main">
