@@ -49,8 +49,11 @@ def setup_elder(client, fam):
     sync.close()
     devs = {}
     for kind in ("home", "band"):
-        r = client.post("/device/register", json={"device_id": "%s-daily" % kind, "kind": kind, "elder_id": eid}, headers=fam)
-        devs[kind] = {"X-Device-Id": "%s-daily" % kind, "X-Device-Key": r.json()["device_key"]}
+        # one device per elder: a device id can't be paired to two elders
+        device_id = "%s-daily-%s" % (kind, eid[-6:])
+        r = client.post("/device/register", json={"device_id": device_id, "kind": kind, "elder_id": eid}, headers=fam)
+        assert r.status_code == 200, r.text
+        devs[kind] = {"X-Device-Id": device_id, "X-Device-Key": r.json()["device_key"]}
     return eid, devs
 
 
